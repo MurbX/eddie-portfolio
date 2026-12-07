@@ -30,9 +30,13 @@ function heroIntro() {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.s-hero__word-inner > span', { yPercent: 105, duration: 1.4, stagger: 0.04 })
     .from('.crumbs, .s-hero__index', { opacity: 0, y: 16, duration: 1 }, 0.2)
-    .from('.s-hero__row > *', { opacity: 0, y: 30, duration: 1.1, stagger: 0.08 }, 0.45)
-    .from('.s-hero__media figure', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, stagger: 0.1, ease: 'expo.inOut' }, 0.4)
-    .from('.s-hero__media img, .s-hero__media video', { scale: 1.3, duration: 1.8, stagger: 0.1 }, 0.55);
+    .from('.s-hero__row > *', { opacity: 0, y: 30, duration: 1.1, stagger: 0.08 }, 0.45);
+  // Pages without a photo row (Rates) skip these
+  if ($('.s-hero__media')) {
+    tl.from('.s-hero__media figure', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, stagger: 0.1, ease: 'expo.inOut' }, 0.4)
+      .from('.s-hero__media img, .s-hero__media video', { scale: 1.3, duration: 1.8, stagger: 0.1 }, 0.55);
+  }
+  if ($('.rates-jump')) tl.from('.rates-jump a', { opacity: 0, y: 16, duration: 0.9, stagger: 0.03 }, 0.7);
   return tl;
 }
 
@@ -114,8 +118,9 @@ function initScrollFx() {
   initSplitHeadings();
   initReveals();
   initImageReveals('.m-item__media, .svc-panel__media figure');
-  gsap.from('.offer', { opacity: 0, y: 50, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.offer-grid', start: 'top 85%', once: true } });
-  gsap.from('.steps li', { opacity: 0, y: 40, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.steps', start: 'top 85%', once: true } });
+  // (the Rates page has neither block)
+  if ($('.offer-grid')) gsap.from('.offer', { opacity: 0, y: 50, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.offer-grid', start: 'top 85%', once: true } });
+  if ($('.steps')) gsap.from('.steps li', { opacity: 0, y: 40, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.steps', start: 'top 85%', once: true } });
 
   gsap.matchMedia().add('(min-width: 1024px)', () => {
     $$('.s-hero__media figure').forEach((f, i) =>

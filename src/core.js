@@ -230,6 +230,7 @@ const PAGE_NAMES = {
   '/services/videography/': 'Videography',
   '/services/graphic-design/': 'Graphic Design',
   '/services/web-development/': 'Web Development',
+  '/rates/': 'Rates',
 };
 const pageName = (path) => PAGE_NAMES[path] || PAGE_NAMES[path + '/'] || 'eddieVsuals';
 const setLabel = (text) => { if (curtainLabel) curtainLabel.innerHTML = `<span>${text}</span>`; };
@@ -447,6 +448,7 @@ $$('[data-nav]').forEach((link) => {
   const key = link.dataset.nav;
   if (key === 'films' && path.startsWith('/services/videography')) link.classList.add('is-active');
   else if (key === 'services' && path.startsWith('/services') && !path.startsWith('/services/videography')) link.classList.add('is-active');
+  else if (key === 'rates' && path.startsWith('/rates')) link.classList.add('is-active');
 });
 // Section-level active state on pages that contain the sections
 export function initSectionNav() {

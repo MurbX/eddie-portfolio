@@ -41,6 +41,7 @@ export default defineConfig({
         videography: resolve(root, 'services/videography/index.html'),
         graphicDesign: resolve(root, 'services/graphic-design/index.html'),
         webDevelopment: resolve(root, 'services/web-development/index.html'),
+        rates: resolve(root, 'rates/index.html'),
       },
     },
   },

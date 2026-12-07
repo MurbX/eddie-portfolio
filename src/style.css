@@ -55,6 +55,8 @@ ul, ol { list-style: none; padding: 0; }
 ::selection { background: var(--accent); color: #000; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+/* Sections jumped to from a link get focus for screen readers, but no visible ring */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
 
 .i { width: 1em; height: 1em; flex: none; }
 .sr-only {
@@ -340,6 +342,7 @@ html.menu-open .mobile-menu__nav a:nth-child(2) { transition-delay: .05s; }
 html.menu-open .mobile-menu__nav a:nth-child(3) { transition-delay: .1s; }
 html.menu-open .mobile-menu__nav a:nth-child(4) { transition-delay: .15s; }
 html.menu-open .mobile-menu__nav a:nth-child(5) { transition-delay: .2s; }
+html.menu-open .mobile-menu__nav a:nth-child(6) { transition-delay: .25s; }
 .mobile-menu__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
 
 /* ==========================================================================
